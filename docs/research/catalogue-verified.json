@@ -1,0 +1,854 @@
+{
+  "$schema_comment": [
+    "catalogue.json - verified astronomical object metadata for the portfolio.",
+    "Every numeric field was produced by a real query run on 2026-12-11 (see verification object per entry). No values from memory.",
+    "object: id=slug; primary_id=SIMBAD main_id; otype/otype_txt=SIMBAD classification as returned;",
+    "ra_deg_j2000/dec_deg_j2000=SIMBAD basic.ra/dec (ICRS, per coordinate_bibcode); v_magnitude/b_magnitude=SIMBAD allfluxes.V/B (null if absent);",
+    "distance={value pc, unit 'pc', as_published, uncertainty{plus,minus}, method, bibcode, provenance, all_measures_n, spread_pc} (null if unverified);",
+    "angular_size={major_arcmin, minor_arcmin, pa_deg, bibcode, unit} (null if absent);",
+    "constellation=null everywhere: SIMBAD has no constellation field (verified). constellation_abbr_from_bayer is set only where SIMBAD's main_id is a Bayer designation.",
+    "spectral_type=SIMBAD basic.sp_type (stars only); parallax_*=SIMBAD basic.plx_value/plx_err/plx_bibcode;",
+    "image={direct_url, title, credit, rights, rights_status, source_page_url, api_record, verified{http,content_type,bytes}, notes} or null;",
+    "  rights_status: 'nasa_institutional' = credit covers NASA and NASA-funded institutions, no copyright marking in API metadata;",
+    "                 'third_party_named' = credit names third-party authors/institutions -> verify before public use.",
+    "verification={retrieved_utc, simbad_endpoint, queries[], simbad_mirror_note, image_queries[]}.",
+    "Fields set to null were not verified from a primary source."
+  ],
+  "meta": {
+    "generated_utc": "2026-12-11T05:05Z",
+    "simbad_mirror": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+    "vizier_mirror": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+    "image_api": "https://images-api.nasa.gov (CORS: access-control-allow-origin: *)",
+    "caveats": [
+      "CDS Strasbourg (simbad.cds.unistra.fr / tapvizier.cds.unistra.fr) was degraded on 2026-12-11; mirrors used.",
+      "Mirror content ingested up to 2026-10-14 - values may lag the live Strasbourg service.",
+      "SIMBAD allfluxes.V is not guaranteed to be the same photometric system as a literature V magnitude for extended objects.",
+      "M31 otype as returned by SIMBAD is 'AGN' (the nucleus classification), not a galaxy type."
+    ]
+  },
+  "objects": [
+    {
+      "id": "sirius",
+      "canonical_name": "Sirius",
+      "query_name": "Sirius",
+      "primary_id": "* alf CMa",
+      "simbad_oid": 8399845,
+      "otype": "SB*",
+      "otype_txt": "SB*",
+      "aliases": {
+        "hd": "HD  48915",
+        "hip": "HIP 32349",
+        "hr": "HR  2491",
+        "messier": null,
+        "ngc": null,
+        "ic": null,
+        "bayer": "* alf CMa",
+        "simbad_name_ids": ["NAME Sirius", "NAME Sirius A"]
+      },
+      "all_simbad_ids_n": 63,
+      "ra_deg_j2000": 101.287155,
+      "dec_deg_j2000": -16.716116,
+      "coordinate_bibcode": "2007A&A...474..653V",
+      "v_magnitude": -1.46,
+      "b_magnitude": -1.46,
+      "distance": {
+        "value": 2.64,
+        "unit": "pc",
+        "as_published": null,
+        "uncertainty": {
+          "plus": 0.01,
+          "minus": 0.01
+        },
+        "method": "derived from parallax",
+        "bibcode": "2007A&A...474..653V",
+        "provenance": "DERIVED: d[pc] = 1000 / plx[mas] using SIMBAD parallax 379.21 +/- 1.58 mas (bibcode 2007A&A...474..653V). Not a SIMBAD 'distance' measurement row.",
+        "all_measures_n": 0,
+        "spread_pc": null
+      },
+      "angular_size": null,
+      "constellation": null,
+      "constellation_note": "SIMBAD exposes no constellation column (checked TAP_SCHEMA.columns, sim-id ASCII and HTML output). SIMBAD's main_id Bayer designation encodes it: '* alf CMa' -> CMa.",
+      "constellation_abbr_from_bayer": "CMa",
+      "spectral_type": "A0mA1Va",
+      "parallax_mas": 379.21,
+      "parallax_err_mas": 1.58,
+      "parallax_bibcode": "2007A&A...474..653V",
+      "image": null,
+      "verification": {
+        "retrieved_utc": "2026-12-11T05:00Z",
+        "simbad_endpoint": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+        "queries": [
+          "SELECT i.id FROM basic AS b JOIN ident AS i ON i.oidref=b.oid WHERE i.id='Sirius'",
+          "SELECT main_id,otype,ra,dec,sp_type,plx_value,galdim_* FROM basic WHERE oid=8399845",
+          "SELECT V,B FROM allfluxes WHERE oidref=8399845",
+          "SELECT dist,unit,method,bibcode FROM mesDistance WHERE oidref=8399845",
+          "SELECT diameter,unit,method,bibcode FROM mesDiameter WHERE oidref=8399845",
+          "SELECT id FROM ident WHERE oidref=8399845"
+        ],
+        "simbad_mirror_note": "CDS Strasbourg TAP returned 404/connection failure on 2026-12-11 (cybersecurity incident); CfA Harvard mirror used. Mirror data ingested up to 2026-10-14 per https://simbad.cds.unistra.fr/",
+        "image_queries": []
+      }
+    },
+    {
+      "id": "betelgeuse",
+      "canonical_name": "Betelgeuse",
+      "query_name": "Betelgeuse",
+      "primary_id": "* alf Ori",
+      "simbad_oid": 843879,
+      "otype": "s*r",
+      "otype_txt": "s*r",
+      "aliases": {
+        "hd": "HD  39801",
+        "hip": "HIP 27989",
+        "hr": "HR  2061",
+        "messier": null,
+        "ngc": null,
+        "ic": null,
+        "bayer": "* alf Ori",
+        "simbad_name_ids": ["NAME Betelgeuse"]
+      },
+      "all_simbad_ids_n": 46,
+      "ra_deg_j2000": 88.792939,
+      "dec_deg_j2000": 7.407064,
+      "coordinate_bibcode": "2007A&A...474..653V",
+      "v_magnitude": 0.42,
+      "b_magnitude": 2.27,
+      "distance": {
+        "value": 152.67,
+        "unit": "pc",
+        "as_published": null,
+        "uncertainty": {
+          "plus": 22.15,
+          "minus": 17.17
+        },
+        "method": "derived from parallax",
+        "bibcode": "2007A&A...474..653V",
+        "provenance": "DERIVED: d[pc] = 1000 / plx[mas] using SIMBAD parallax 6.55 +/- 0.83 mas (bibcode 2007A&A...474..653V). Not a SIMBAD 'distance' measurement row.",
+        "all_measures_n": 0,
+        "spread_pc": null
+      },
+      "angular_size": null,
+      "constellation": null,
+      "constellation_note": "SIMBAD exposes no constellation column (checked TAP_SCHEMA.columns, sim-id ASCII and HTML output). SIMBAD's main_id Bayer designation encodes it: '* alf Ori' -> Ori.",
+      "constellation_abbr_from_bayer": "Ori",
+      "spectral_type": "M1-M2Ia-Iab",
+      "parallax_mas": 6.55,
+      "parallax_err_mas": 0.83,
+      "parallax_bibcode": "2007A&A...474..653V",
+      "image": {
+        "direct_url": "https://images-assets.nasa.gov/image/PIA16680/PIA16680~orig.jpg",
+        "title": "Betelgeuse Enigmatic Environment",
+        "credit": "ESA/Herschel/PACS/L. Decin et al.",
+        "rights": "Credit names third-party scientific authors/institutions (ESA/Herschel, L. Decin et al.). NASA's guidelines state third-party material may be copyright-protected and NASA's use conveys no rights to others. Treat as verify-before-use.",
+        "rights_status": "third_party_named",
+        "source_page_url": "https://images.nasa.gov/details/PIA16680",
+        "api_record": "https://images-api.nasa.gov/search?q=PIA16680",
+        "verified": {
+          "http": 200,
+          "content_type": "image/jpeg",
+          "bytes": 40760
+        },
+        "notes": "Herschel/PACS far-infrared observation (not an artist's concept)."
+      },
+      "verification": {
+        "retrieved_utc": "2026-12-11T05:00Z",
+        "simbad_endpoint": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+        "queries": [
+          "SELECT i.id FROM basic AS b JOIN ident AS i ON i.oidref=b.oid WHERE i.id='Betelgeuse'",
+          "SELECT main_id,otype,ra,dec,sp_type,plx_value,galdim_* FROM basic WHERE oid=843879",
+          "SELECT V,B FROM allfluxes WHERE oidref=843879",
+          "SELECT dist,unit,method,bibcode FROM mesDistance WHERE oidref=843879",
+          "SELECT diameter,unit,method,bibcode FROM mesDiameter WHERE oidref=843879",
+          "SELECT id FROM ident WHERE oidref=843879"
+        ],
+        "simbad_mirror_note": "CDS Strasbourg TAP returned 404/connection failure on 2026-12-11 (cybersecurity incident); CfA Harvard mirror used. Mirror data ingested up to 2026-10-14 per https://simbad.cds.unistra.fr/",
+        "image_queries": [
+          "https://images-api.nasa.gov/asset/PIA16680",
+          "https://images-assets.nasa.gov/image/PIA16680/metadata.json",
+          "HEAD https://images-assets.nasa.gov/image/PIA16680/PIA16680~orig.jpg"
+        ]
+      }
+    },
+    {
+      "id": "polaris",
+      "canonical_name": "Polaris",
+      "query_name": "Polaris",
+      "primary_id": "* alf UMi",
+      "simbad_oid": 317713,
+      "otype": "cC*",
+      "otype_txt": "cC*",
+      "aliases": {
+        "hd": "HD   8890",
+        "hip": "HIP 11767",
+        "hr": "HR   424",
+        "messier": null,
+        "ngc": null,
+        "ic": null,
+        "bayer": "* alf UMi",
+        "simbad_name_ids": ["NAME Lodestar", "NAME North Star", "NAME Polaris"]
+      },
+      "all_simbad_ids_n": 46,
+      "ra_deg_j2000": 37.954561,
+      "dec_deg_j2000": 89.264109,
+      "coordinate_bibcode": "2007A&A...474..653V",
+      "v_magnitude": 2.02,
+      "b_magnitude": 2.62,
+      "distance": {
+        "value": 132.63,
+        "unit": "pc",
+        "as_published": null,
+        "uncertainty": {
+          "plus": 1.96,
+          "minus": 1.91
+        },
+        "method": "derived from parallax",
+        "bibcode": "2007A&A...474..653V",
+        "provenance": "DERIVED: d[pc] = 1000 / plx[mas] using SIMBAD parallax 7.54 +/- 0.11 mas (bibcode 2007A&A...474..653V). Not a SIMBAD 'distance' measurement row.",
+        "all_measures_n": 0,
+        "spread_pc": null
+      },
+      "angular_size": null,
+      "constellation": null,
+      "constellation_note": "SIMBAD exposes no constellation column (checked TAP_SCHEMA.columns, sim-id ASCII and HTML output). SIMBAD's main_id Bayer designation encodes it: '* alf UMi' -> UMi.",
+      "constellation_abbr_from_bayer": "UMi",
+      "spectral_type": "F8Ib",
+      "parallax_mas": 7.54,
+      "parallax_err_mas": 0.11,
+      "parallax_bibcode": "2007A&A...474..653V",
+      "image": null,
+      "verification": {
+        "retrieved_utc": "2026-12-11T05:00Z",
+        "simbad_endpoint": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+        "queries": [
+          "SELECT i.id FROM basic AS b JOIN ident AS i ON i.oidref=b.oid WHERE i.id='Polaris'",
+          "SELECT main_id,otype,ra,dec,sp_type,plx_value,galdim_* FROM basic WHERE oid=317713",
+          "SELECT V,B FROM allfluxes WHERE oidref=317713",
+          "SELECT dist,unit,method,bibcode FROM mesDistance WHERE oidref=317713",
+          "SELECT diameter,unit,method,bibcode FROM mesDiameter WHERE oidref=317713",
+          "SELECT id FROM ident WHERE oidref=317713"
+        ],
+        "simbad_mirror_note": "CDS Strasbourg TAP returned 404/connection failure on 2026-12-11 (cybersecurity incident); CfA Harvard mirror used. Mirror data ingested up to 2026-10-14 per https://simbad.cds.unistra.fr/",
+        "image_queries": []
+      }
+    },
+    {
+      "id": "vega",
+      "canonical_name": "Vega",
+      "query_name": "Vega",
+      "primary_id": "* alf Lyr",
+      "simbad_oid": 2900336,
+      "otype": "dS*",
+      "otype_txt": "dS*",
+      "aliases": {
+        "hd": "HD 172167",
+        "hip": "HIP 91262",
+        "hr": "HR  7001",
+        "messier": null,
+        "ngc": null,
+        "ic": null,
+        "bayer": "* alf Lyr",
+        "simbad_name_ids": ["NAME Vega"]
+      },
+      "all_simbad_ids_n": 65,
+      "ra_deg_j2000": 279.234735,
+      "dec_deg_j2000": 38.783689,
+      "coordinate_bibcode": "2007A&A...474..653V",
+      "v_magnitude": 0.03,
+      "b_magnitude": 0.03,
+      "distance": {
+        "value": 7.68,
+        "unit": "pc",
+        "as_published": null,
+        "uncertainty": {
+          "plus": 0.02,
+          "minus": 0.02
+        },
+        "method": "derived from parallax",
+        "bibcode": "2007A&A...474..653V",
+        "provenance": "DERIVED: d[pc] = 1000 / plx[mas] using SIMBAD parallax 130.23 +/- 0.36 mas (bibcode 2007A&A...474..653V). Not a SIMBAD 'distance' measurement row.",
+        "all_measures_n": 0,
+        "spread_pc": null
+      },
+      "angular_size": null,
+      "constellation": null,
+      "constellation_note": "SIMBAD exposes no constellation column (checked TAP_SCHEMA.columns, sim-id ASCII and HTML output). SIMBAD's main_id Bayer designation encodes it: '* alf Lyr' -> Lyr.",
+      "constellation_abbr_from_bayer": "Lyr",
+      "spectral_type": "A0V",
+      "parallax_mas": 130.23,
+      "parallax_err_mas": 0.36,
+      "parallax_bibcode": "2007A&A...474..653V",
+      "image": {
+        "direct_url": "https://images-assets.nasa.gov/image/PIA16610/PIA16610~orig.jpg",
+        "title": "Rocky Ring of Debris Around Vega Artist Concept",
+        "credit": "NASA/JPL-Caltech",
+        "rights": "NASA media guidelines: NASA content generally not subject to copyright in the US; the credit line as returned must be displayed. Credit names NASA-funded institutions (JPL/Caltech, STScI/AURA). No XMP:Rights or licence key present in the images-assets metadata for this record; NASA's guidelines state third-party copyright material would be marked as such.",
+        "rights_status": "nasa_institutional",
+        "source_page_url": "https://images.nasa.gov/details/PIA16610",
+        "api_record": "https://images-api.nasa.gov/search?q=PIA16610",
+        "verified": {
+          "http": 200,
+          "content_type": "image/jpeg",
+          "bytes": 1016654
+        },
+        "notes": "Artist's concept ('Artist Concept' in the asset title) - label it as an illustration, not a photograph."
+      },
+      "verification": {
+        "retrieved_utc": "2026-12-11T05:00Z",
+        "simbad_endpoint": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+        "queries": [
+          "SELECT i.id FROM basic AS b JOIN ident AS i ON i.oidref=b.oid WHERE i.id='Vega'",
+          "SELECT main_id,otype,ra,dec,sp_type,plx_value,galdim_* FROM basic WHERE oid=2900336",
+          "SELECT V,B FROM allfluxes WHERE oidref=2900336",
+          "SELECT dist,unit,method,bibcode FROM mesDistance WHERE oidref=2900336",
+          "SELECT diameter,unit,method,bibcode FROM mesDiameter WHERE oidref=2900336",
+          "SELECT id FROM ident WHERE oidref=2900336"
+        ],
+        "simbad_mirror_note": "CDS Strasbourg TAP returned 404/connection failure on 2026-12-11 (cybersecurity incident); CfA Harvard mirror used. Mirror data ingested up to 2026-10-14 per https://simbad.cds.unistra.fr/",
+        "image_queries": [
+          "https://images-api.nasa.gov/asset/PIA16610",
+          "https://images-assets.nasa.gov/image/PIA16610/metadata.json",
+          "HEAD https://images-assets.nasa.gov/image/PIA16610/PIA16610~orig.jpg"
+        ]
+      }
+    },
+    {
+      "id": "m42-orion-nebula",
+      "canonical_name": "Orion Nebula",
+      "query_name": "M42",
+      "primary_id": "M  42",
+      "simbad_oid": 810146,
+      "otype": "HII",
+      "otype_txt": "HII",
+      "aliases": {
+        "hd": null,
+        "hip": null,
+        "hr": null,
+        "messier": "M  42",
+        "ngc": "NGC  1976",
+        "ic": null,
+        "bayer": null,
+        "simbad_name_ids": ["NAME Great Orion Nebula", "NAME Ori Nebula", "NAME Orion Nebula"]
+      },
+      "all_simbad_ids_n": 22,
+      "ra_deg_j2000": 83.8201,
+      "dec_deg_j2000": -5.3876,
+      "coordinate_bibcode": "2022A&A...661A..38P",
+      "v_magnitude": null,
+      "b_magnitude": null,
+      "distance": {
+        "value": 433,
+        "unit": "pc",
+        "as_published": "433 pc",
+        "uncertainty": {
+          "plus": 12,
+          "minus": 15
+        },
+        "method": "plx",
+        "bibcode": "2020A&A...633A..51Z",
+        "provenance": "SIMBAD mesDistance measure (chosen: parallax-preferred, then most recent bibcode)",
+        "all_measures_n": 4,
+        "spread_pc": {
+          "min": 433,
+          "max": 500.0
+        }
+      },
+      "angular_size": {
+        "major_arcmin": 66,
+        "minor_arcmin": 66,
+        "pa_deg": 90,
+        "bibcode": "1989Sci...246.1066D",
+        "unit": "arcmin (confirmed via SIMBAD TAP_SCHEMA.columns unit field for basic.galdim_majaxis)"
+      },
+      "constellation": null,
+      "constellation_note": "SIMBAD exposes no constellation column (checked TAP_SCHEMA.columns, sim-id ASCII and HTML output). For non-stellar objects derive it at build time with a vetted implementation (e.g. astropy get_constellation, or VizieR VI/42 boundary table) - not attempted here.",
+      "constellation_abbr_from_bayer": null,
+      "spectral_type": null,
+      "parallax_mas": null,
+      "parallax_err_mas": null,
+      "parallax_bibcode": null,
+      "image": {
+        "direct_url": "https://images-assets.nasa.gov/image/PIA04227/PIA04227~orig.jpg",
+        "title": "Orion Nebula and Bow Shock",
+        "credit": "NASA and the Hubble Heritage Team STScI/AURA",
+        "rights": "NASA media guidelines: NASA content generally not subject to copyright in the US; the credit line as returned must be displayed. Credit names NASA-funded institutions (JPL/Caltech, STScI/AURA). No XMP:Rights or licence key present in the images-assets metadata for this record; NASA's guidelines state third-party copyright material would be marked as such.",
+        "rights_status": "nasa_institutional",
+        "source_page_url": "https://images.nasa.gov/details/PIA04227",
+        "api_record": "https://images-api.nasa.gov/search?q=PIA04227",
+        "verified": {
+          "http": 200,
+          "content_type": "image/jpeg",
+          "bytes": 66568
+        },
+        "notes": "Hubble Heritage mosaic; spacecraft-era optical image."
+      },
+      "verification": {
+        "retrieved_utc": "2026-12-11T05:00Z",
+        "simbad_endpoint": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+        "queries": [
+          "SELECT i.id FROM basic AS b JOIN ident AS i ON i.oidref=b.oid WHERE i.id='M42'",
+          "SELECT main_id,otype,ra,dec,sp_type,plx_value,galdim_* FROM basic WHERE oid=810146",
+          "SELECT V,B FROM allfluxes WHERE oidref=810146",
+          "SELECT dist,unit,method,bibcode FROM mesDistance WHERE oidref=810146",
+          "SELECT diameter,unit,method,bibcode FROM mesDiameter WHERE oidref=810146",
+          "SELECT id FROM ident WHERE oidref=810146"
+        ],
+        "simbad_mirror_note": "CDS Strasbourg TAP returned 404/connection failure on 2026-12-11 (cybersecurity incident); CfA Harvard mirror used. Mirror data ingested up to 2026-10-14 per https://simbad.cds.unistra.fr/",
+        "image_queries": [
+          "https://images-api.nasa.gov/asset/PIA04227",
+          "https://images-assets.nasa.gov/image/PIA04227/metadata.json",
+          "HEAD https://images-assets.nasa.gov/image/PIA04227/PIA04227~orig.jpg"
+        ]
+      }
+    },
+    {
+      "id": "m31-andromeda",
+      "canonical_name": "Andromeda Galaxy",
+      "query_name": "M 31",
+      "primary_id": "M  31",
+      "simbad_oid": 1575544,
+      "otype": "AGN",
+      "otype_txt": "AGN",
+      "aliases": {
+        "hd": "HD   3969",
+        "hip": null,
+        "hr": null,
+        "messier": "M  31",
+        "ngc": "NGC   224",
+        "ic": null,
+        "bayer": null,
+        "simbad_name_ids": [
+          "NAME And Nebula",
+          "NAME Andromeda",
+          "NAME Andromeda Galaxy",
+          "NAME Andromeda Nebula"
+        ]
+      },
+      "all_simbad_ids_n": 41,
+      "ra_deg_j2000": 10.684708,
+      "dec_deg_j2000": 41.26875,
+      "coordinate_bibcode": "2006AJ....131.1163S",
+      "v_magnitude": 3.44,
+      "b_magnitude": 4.36,
+      "distance": {
+        "value": 761000,
+        "unit": "pc",
+        "as_published": "761 kpc",
+        "uncertainty": {
+          "plus": 11,
+          "minus": 11
+        },
+        "method": null,
+        "bibcode": "2021ApJ...920...84L",
+        "provenance": "SIMBAD mesDistance measure (chosen: parallax-preferred, then most recent bibcode)",
+        "all_measures_n": 14,
+        "spread_pc": {
+          "min": 700000.0,
+          "max": 820000.0
+        }
+      },
+      "angular_size": {
+        "major_arcmin": 199.53,
+        "minor_arcmin": 70.79,
+        "pa_deg": 35,
+        "bibcode": "2003A&A...412...45P",
+        "unit": "arcmin (confirmed via SIMBAD TAP_SCHEMA.columns unit field for basic.galdim_majaxis)"
+      },
+      "constellation": null,
+      "constellation_note": "SIMBAD exposes no constellation column (checked TAP_SCHEMA.columns, sim-id ASCII and HTML output). For non-stellar objects derive it at build time with a vetted implementation (e.g. astropy get_constellation, or VizieR VI/42 boundary table) - not attempted here.",
+      "constellation_abbr_from_bayer": null,
+      "spectral_type": null,
+      "parallax_mas": null,
+      "parallax_err_mas": null,
+      "parallax_bibcode": null,
+      "image": {
+        "direct_url": "https://images-assets.nasa.gov/image/PIA04921/PIA04921~orig.jpg",
+        "title": "Andromeda Galaxy",
+        "credit": "NASA/JPL/California Institute of Technology",
+        "rights": "NASA media guidelines: NASA content generally not subject to copyright in the US; the credit line as returned must be displayed. Credit names NASA-funded institutions (JPL/Caltech, STScI/AURA). No XMP:Rights or licence key present in the images-assets metadata for this record; NASA's guidelines state third-party copyright material would be marked as such.",
+        "rights_status": "nasa_institutional",
+        "source_page_url": "https://images.nasa.gov/details/PIA04921",
+        "api_record": "https://images-api.nasa.gov/search?q=PIA04921",
+        "verified": {
+          "http": 200,
+          "content_type": "image/jpeg",
+          "bytes": 4334335
+        },
+        "notes": ""
+      },
+      "verification": {
+        "retrieved_utc": "2026-12-11T05:00Z",
+        "simbad_endpoint": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+        "queries": [
+          "SELECT i.id FROM basic AS b JOIN ident AS i ON i.oidref=b.oid WHERE i.id='M 31'",
+          "SELECT main_id,otype,ra,dec,sp_type,plx_value,galdim_* FROM basic WHERE oid=1575544",
+          "SELECT V,B FROM allfluxes WHERE oidref=1575544",
+          "SELECT dist,unit,method,bibcode FROM mesDistance WHERE oidref=1575544",
+          "SELECT diameter,unit,method,bibcode FROM mesDiameter WHERE oidref=1575544",
+          "SELECT id FROM ident WHERE oidref=1575544"
+        ],
+        "simbad_mirror_note": "CDS Strasbourg TAP returned 404/connection failure on 2026-12-11 (cybersecurity incident); CfA Harvard mirror used. Mirror data ingested up to 2026-10-14 per https://simbad.cds.unistra.fr/",
+        "image_queries": [
+          "https://images-api.nasa.gov/asset/PIA04921",
+          "https://images-assets.nasa.gov/image/PIA04921/metadata.json",
+          "HEAD https://images-assets.nasa.gov/image/PIA04921/PIA04921~orig.jpg"
+        ]
+      }
+    },
+    {
+      "id": "m45-pleiades",
+      "canonical_name": "Pleiades",
+      "query_name": "M45",
+      "primary_id": "Cl Melotte   22",
+      "simbad_oid": 675533,
+      "otype": "OpC",
+      "otype_txt": "OpC",
+      "aliases": {
+        "hd": null,
+        "hip": null,
+        "hr": null,
+        "messier": "M  45",
+        "ngc": null,
+        "ic": null,
+        "bayer": null,
+        "simbad_name_ids": ["NAME Pleiades", "NAME Seven Sisters"]
+      },
+      "all_simbad_ids_n": 11,
+      "ra_deg_j2000": 56.600833,
+      "dec_deg_j2000": 24.113889,
+      "coordinate_bibcode": "2021A&A...647A..19T",
+      "v_magnitude": null,
+      "b_magnitude": null,
+      "distance": {
+        "value": 135.4,
+        "unit": "pc",
+        "as_published": "135.4 pc",
+        "uncertainty": {
+          "plus": null,
+          "minus": null
+        },
+        "method": "paral",
+        "bibcode": "2022ApJ...939...94M",
+        "provenance": "SIMBAD mesDistance measure (chosen: parallax-preferred, then most recent bibcode)",
+        "all_measures_n": 10,
+        "spread_pc": {
+          "min": 128,
+          "max": 147
+        }
+      },
+      "angular_size": {
+        "major_arcmin": 76.86,
+        "minor_arcmin": 76.86,
+        "pa_deg": null,
+        "bibcode": "2021MNRAS.504..356D",
+        "unit": "arcmin (confirmed via SIMBAD TAP_SCHEMA.columns unit field for basic.galdim_majaxis)"
+      },
+      "constellation": null,
+      "constellation_note": "SIMBAD exposes no constellation column (checked TAP_SCHEMA.columns, sim-id ASCII and HTML output). For non-stellar objects derive it at build time with a vetted implementation (e.g. astropy get_constellation, or VizieR VI/42 boundary table) - not attempted here.",
+      "constellation_abbr_from_bayer": null,
+      "spectral_type": null,
+      "parallax_mas": 7.364,
+      "parallax_err_mas": 0.005,
+      "parallax_bibcode": "2018A&A...616A..10G",
+      "image": {
+        "direct_url": "https://images-assets.nasa.gov/image/PIA09262/PIA09262~orig.jpg",
+        "title": "Pink Pleiades",
+        "credit": "NASA/JPL-Caltech",
+        "rights": "NASA media guidelines: NASA content generally not subject to copyright in the US; the credit line as returned must be displayed. Credit names NASA-funded institutions (JPL/Caltech, STScI/AURA). No XMP:Rights or licence key present in the images-assets metadata for this record; NASA's guidelines state third-party copyright material would be marked as such.",
+        "rights_status": "nasa_institutional",
+        "source_page_url": "https://images.nasa.gov/details/PIA09262",
+        "api_record": "https://images-api.nasa.gov/search?q=PIA09262",
+        "verified": {
+          "http": 200,
+          "content_type": "image/jpeg",
+          "bytes": 985582
+        },
+        "notes": "Spitzer infrared image ('Pink Pleiades')."
+      },
+      "verification": {
+        "retrieved_utc": "2026-12-11T05:00Z",
+        "simbad_endpoint": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+        "queries": [
+          "SELECT i.id FROM basic AS b JOIN ident AS i ON i.oidref=b.oid WHERE i.id='M45'",
+          "SELECT main_id,otype,ra,dec,sp_type,plx_value,galdim_* FROM basic WHERE oid=675533",
+          "SELECT V,B FROM allfluxes WHERE oidref=675533",
+          "SELECT dist,unit,method,bibcode FROM mesDistance WHERE oidref=675533",
+          "SELECT diameter,unit,method,bibcode FROM mesDiameter WHERE oidref=675533",
+          "SELECT id FROM ident WHERE oidref=675533"
+        ],
+        "simbad_mirror_note": "CDS Strasbourg TAP returned 404/connection failure on 2026-12-11 (cybersecurity incident); CfA Harvard mirror used. Mirror data ingested up to 2026-10-14 per https://simbad.cds.unistra.fr/",
+        "image_queries": [
+          "https://images-api.nasa.gov/asset/PIA09262",
+          "https://images-assets.nasa.gov/image/PIA09262/metadata.json",
+          "HEAD https://images-assets.nasa.gov/image/PIA09262/PIA09262~orig.jpg"
+        ]
+      }
+    },
+    {
+      "id": "m16-eagle",
+      "canonical_name": "Eagle Nebula",
+      "query_name": "M16",
+      "primary_id": "M  16",
+      "simbad_oid": 2585552,
+      "otype": "OpC",
+      "otype_txt": "OpC",
+      "aliases": {
+        "hd": null,
+        "hip": null,
+        "hr": null,
+        "messier": "M  16",
+        "ngc": "NGC  6611",
+        "ic": "IC 4703",
+        "bayer": null,
+        "simbad_name_ids": ["NAME Eagle Nebula", "NAME Star Queen"]
+      },
+      "all_simbad_ids_n": 18,
+      "ra_deg_j2000": 274.688,
+      "dec_deg_j2000": -13.792,
+      "coordinate_bibcode": "2021A&A...647A..19T",
+      "v_magnitude": null,
+      "b_magnitude": null,
+      "distance": {
+        "value": 1582,
+        "unit": "pc",
+        "as_published": "1582 pc",
+        "uncertainty": {
+          "plus": 134,
+          "minus": 134
+        },
+        "method": "paral",
+        "bibcode": "2021MNRAS.504..356D",
+        "provenance": "SIMBAD mesDistance measure (chosen: parallax-preferred, then most recent bibcode)",
+        "all_measures_n": 7,
+        "spread_pc": {
+          "min": 1582,
+          "max": 1800.0
+        }
+      },
+      "angular_size": {
+        "major_arcmin": 80,
+        "minor_arcmin": 80,
+        "pa_deg": 0,
+        "bibcode": "2022A&A...664A..66M",
+        "unit": "arcmin (confirmed via SIMBAD TAP_SCHEMA.columns unit field for basic.galdim_majaxis)"
+      },
+      "constellation": null,
+      "constellation_note": "SIMBAD exposes no constellation column (checked TAP_SCHEMA.columns, sim-id ASCII and HTML output). For non-stellar objects derive it at build time with a vetted implementation (e.g. astropy get_constellation, or VizieR VI/42 boundary table) - not attempted here.",
+      "constellation_abbr_from_bayer": null,
+      "spectral_type": null,
+      "parallax_mas": 0.566,
+      "parallax_err_mas": 0.006,
+      "parallax_bibcode": "2020A&A...633A..99C",
+      "image": {
+        "direct_url": "https://images-assets.nasa.gov/image/PIA09109/PIA09109~orig.jpg",
+        "title": "Unwrapping the Pillars",
+        "credit": "NASA/JPL-Caltech/STScI/ Institut dAstrophysique Spatiale",
+        "rights": "NASA media guidelines: NASA content generally not subject to copyright in the US; the credit line as returned must be displayed. Credit names NASA-funded institutions (JPL/Caltech, STScI/AURA). No XMP:Rights or licence key present in the images-assets metadata for this record; NASA's guidelines state third-party copyright material would be marked as such.",
+        "rights_status": "nasa_institutional",
+        "source_page_url": "https://images.nasa.gov/details/PIA09109",
+        "api_record": "https://images-api.nasa.gov/search?q=PIA09109",
+        "verified": {
+          "http": 200,
+          "content_type": "image/jpeg",
+          "bytes": 584085
+        },
+        "notes": "Spitzer infrared view of the Pillars of Creation region ('Unwrapping the Pillars')."
+      },
+      "verification": {
+        "retrieved_utc": "2026-12-11T05:00Z",
+        "simbad_endpoint": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+        "queries": [
+          "SELECT i.id FROM basic AS b JOIN ident AS i ON i.oidref=b.oid WHERE i.id='M16'",
+          "SELECT main_id,otype,ra,dec,sp_type,plx_value,galdim_* FROM basic WHERE oid=2585552",
+          "SELECT V,B FROM allfluxes WHERE oidref=2585552",
+          "SELECT dist,unit,method,bibcode FROM mesDistance WHERE oidref=2585552",
+          "SELECT diameter,unit,method,bibcode FROM mesDiameter WHERE oidref=2585552",
+          "SELECT id FROM ident WHERE oidref=2585552"
+        ],
+        "simbad_mirror_note": "CDS Strasbourg TAP returned 404/connection failure on 2026-12-11 (cybersecurity incident); CfA Harvard mirror used. Mirror data ingested up to 2026-10-14 per https://simbad.cds.unistra.fr/",
+        "image_queries": [
+          "https://images-api.nasa.gov/asset/PIA09109",
+          "https://images-assets.nasa.gov/image/PIA09109/metadata.json",
+          "HEAD https://images-assets.nasa.gov/image/PIA09109/PIA09109~orig.jpg"
+        ]
+      }
+    },
+    {
+      "id": "m1-crab",
+      "canonical_name": "Crab Nebula",
+      "query_name": "M1",
+      "primary_id": "M   1",
+      "simbad_oid": 795871,
+      "otype": "SNR",
+      "otype_txt": "SNR",
+      "aliases": {
+        "hd": null,
+        "hip": null,
+        "hr": null,
+        "messier": "M   1",
+        "ngc": "NGC  1952",
+        "ic": null,
+        "bayer": null,
+        "simbad_name_ids": [
+          "NAME CRAB NEB",
+          "NAME Crab",
+          "NAME Crab Nebula",
+          "NAME Tau A",
+          "NAME Taurus A"
+        ]
+      },
+      "all_simbad_ids_n": 64,
+      "ra_deg_j2000": 83.6324,
+      "dec_deg_j2000": 22.0174,
+      "coordinate_bibcode": "2022A&A...661A..38P",
+      "v_magnitude": null,
+      "b_magnitude": null,
+      "distance": {
+        "value": 2000,
+        "unit": "pc",
+        "as_published": "2 kpc",
+        "uncertainty": {
+          "plus": null,
+          "minus": null
+        },
+        "method": null,
+        "bibcode": "1973PASP...85..579T",
+        "provenance": "SIMBAD mesDistance measure (chosen: parallax-preferred, then most recent bibcode)",
+        "all_measures_n": 1,
+        "spread_pc": {
+          "min": 2000,
+          "max": 2000
+        }
+      },
+      "angular_size": {
+        "major_arcmin": 7,
+        "minor_arcmin": 5,
+        "pa_deg": null,
+        "bibcode": "2014BASI...42...47G",
+        "unit": "arcmin (confirmed via SIMBAD TAP_SCHEMA.columns unit field for basic.galdim_majaxis)"
+      },
+      "constellation": null,
+      "constellation_note": "SIMBAD exposes no constellation column (checked TAP_SCHEMA.columns, sim-id ASCII and HTML output). For non-stellar objects derive it at build time with a vetted implementation (e.g. astropy get_constellation, or VizieR VI/42 boundary table) - not attempted here.",
+      "constellation_abbr_from_bayer": null,
+      "spectral_type": null,
+      "parallax_mas": null,
+      "parallax_err_mas": null,
+      "parallax_bibcode": null,
+      "image": {
+        "direct_url": "https://images-assets.nasa.gov/image/PIA03606/PIA03606~orig.jpg",
+        "title": "Most Detailed Image of the Crab Nebula",
+        "credit": "NASA/ESA/JPL/Arizona State Univ.",
+        "rights": "NASA media guidelines: NASA content generally not subject to copyright in the US; the credit line as returned must be displayed. Credit names NASA-funded institutions (JPL/Caltech, STScI/AURA). No XMP:Rights or licence key present in the images-assets metadata for this record; NASA's guidelines state third-party copyright material would be marked as such.",
+        "rights_status": "nasa_institutional",
+        "source_page_url": "https://images.nasa.gov/details/PIA03606",
+        "api_record": "https://images-api.nasa.gov/search?q=PIA03606",
+        "verified": {
+          "http": 200,
+          "content_type": "image/jpeg",
+          "bytes": 1931304
+        },
+        "notes": "Composite X-ray/optical/infrared of the Crab Nebula."
+      },
+      "verification": {
+        "retrieved_utc": "2026-12-11T05:00Z",
+        "simbad_endpoint": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+        "queries": [
+          "SELECT i.id FROM basic AS b JOIN ident AS i ON i.oidref=b.oid WHERE i.id='M1'",
+          "SELECT main_id,otype,ra,dec,sp_type,plx_value,galdim_* FROM basic WHERE oid=795871",
+          "SELECT V,B FROM allfluxes WHERE oidref=795871",
+          "SELECT dist,unit,method,bibcode FROM mesDistance WHERE oidref=795871",
+          "SELECT diameter,unit,method,bibcode FROM mesDiameter WHERE oidref=795871",
+          "SELECT id FROM ident WHERE oidref=795871"
+        ],
+        "simbad_mirror_note": "CDS Strasbourg TAP returned 404/connection failure on 2026-12-11 (cybersecurity incident); CfA Harvard mirror used. Mirror data ingested up to 2026-10-14 per https://simbad.cds.unistra.fr/",
+        "image_queries": [
+          "https://images-api.nasa.gov/asset/PIA03606",
+          "https://images-assets.nasa.gov/image/PIA03606/metadata.json",
+          "HEAD https://images-assets.nasa.gov/image/PIA03606/PIA03606~orig.jpg"
+        ]
+      }
+    },
+    {
+      "id": "m8-lagoon",
+      "canonical_name": "Lagoon Nebula",
+      "query_name": "M8",
+      "primary_id": "M   8",
+      "simbad_oid": 2516412,
+      "otype": "OpC",
+      "otype_txt": "OpC",
+      "aliases": {
+        "hd": null,
+        "hip": null,
+        "hr": null,
+        "messier": "M   8",
+        "ngc": null,
+        "ic": null,
+        "bayer": null,
+        "simbad_name_ids": ["NAME Lagoon", "NAME Lagoon Nebula"]
+      },
+      "all_simbad_ids_n": 20,
+      "ra_deg_j2000": 270.904167,
+      "dec_deg_j2000": -24.386667,
+      "coordinate_bibcode": null,
+      "v_magnitude": null,
+      "b_magnitude": null,
+      "distance": {
+        "value": 1272,
+        "unit": "pc",
+        "as_published": "1272 pc",
+        "uncertainty": {
+          "plus": 10,
+          "minus": 8
+        },
+        "method": "plx",
+        "bibcode": "2020A&A...633A..51Z",
+        "provenance": "SIMBAD mesDistance measure (chosen: parallax-preferred, then most recent bibcode)",
+        "all_measures_n": 1,
+        "spread_pc": {
+          "min": 1272,
+          "max": 1272
+        }
+      },
+      "angular_size": null,
+      "constellation": null,
+      "constellation_note": "SIMBAD exposes no constellation column (checked TAP_SCHEMA.columns, sim-id ASCII and HTML output). For non-stellar objects derive it at build time with a vetted implementation (e.g. astropy get_constellation, or VizieR VI/42 boundary table) - not attempted here.",
+      "constellation_abbr_from_bayer": null,
+      "spectral_type": null,
+      "parallax_mas": null,
+      "parallax_err_mas": null,
+      "parallax_bibcode": null,
+      "image": {
+        "direct_url": "https://images-assets.nasa.gov/image/PIA14728/PIA14728~orig.jpg",
+        "title": "Into the Depths of the Lagoon Nebula",
+        "credit": "NASA/JPL-Caltech",
+        "rights": "NASA media guidelines: NASA content generally not subject to copyright in the US; the credit line as returned must be displayed. Credit names NASA-funded institutions (JPL/Caltech, STScI/AURA). No XMP:Rights or licence key present in the images-assets metadata for this record; NASA's guidelines state third-party copyright material would be marked as such.",
+        "rights_status": "nasa_institutional",
+        "source_page_url": "https://images.nasa.gov/details/PIA14728",
+        "api_record": "https://images-api.nasa.gov/search?q=PIA14728",
+        "verified": {
+          "http": 200,
+          "content_type": "image/jpeg",
+          "bytes": 454738
+        },
+        "notes": "Spitzer infrared view of the Lagoon Nebula."
+      },
+      "verification": {
+        "retrieved_utc": "2026-12-11T05:00Z",
+        "simbad_endpoint": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+        "queries": [
+          "SELECT i.id FROM basic AS b JOIN ident AS i ON i.oidref=b.oid WHERE i.id='M8'",
+          "SELECT main_id,otype,ra,dec,sp_type,plx_value,galdim_* FROM basic WHERE oid=2516412",
+          "SELECT V,B FROM allfluxes WHERE oidref=2516412",
+          "SELECT dist,unit,method,bibcode FROM mesDistance WHERE oidref=2516412",
+          "SELECT diameter,unit,method,bibcode FROM mesDiameter WHERE oidref=2516412",
+          "SELECT id FROM ident WHERE oidref=2516412"
+        ],
+        "simbad_mirror_note": "CDS Strasbourg TAP returned 404/connection failure on 2026-12-11 (cybersecurity incident); CfA Harvard mirror used. Mirror data ingested up to 2026-10-14 per https://simbad.cds.unistra.fr/",
+        "image_queries": [
+          "https://images-api.nasa.gov/asset/PIA14728",
+          "https://images-assets.nasa.gov/image/PIA14728/metadata.json",
+          "HEAD https://images-assets.nasa.gov/image/PIA14728/PIA14728~orig.jpg"
+        ]
+      }
+    }
+  ]
+}

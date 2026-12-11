@@ -1,0 +1,96 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-default);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out);
+}
+
+.button:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-solid-3);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.button--primary {
+  background: var(--accent-link);
+  border-color: var(--accent-link);
+  color: var(--text-inverse);
+}
+
+.button--primary:hover {
+  background: #a5e6ff;
+  border-color: #a5e6ff;
+  color: var(--text-inverse);
+}
+
+.button--ghost {
+  background: rgb(255 255 255 / 0.03);
+}
+
+.button--ghost[aria-pressed='true'] {
+  border-color: var(--accent-oxygen);
+  color: var(--accent-oxygen);
+}
+
+.button__meta {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--text-3);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out);
+}
+
+.icon-button:hover {
+  border-color: var(--border-strong);
+  color: var(--text-1);
+}
+
+/* Keep the hero transparent to pointer events so the sky stays draggable,
+   while every interactive child still receives them. */
+.hero {
+  pointer-events: none;
+}
+
+.hero__content,
+.featured,
+.hero__scroll {
+  pointer-events: auto;
+}
+
+@media (max-width: 48rem) {
+  .hero__actions .button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

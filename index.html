@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070f" />
+    <title>Interactive sky portfolio</title>
+    <meta
+      name="description"
+      content="A developer portfolio built around a real, location-aware star map: pan the night sky above you, open an astronomical object, and read the catalogue record."
+    />
+    <meta name="color-scheme" content="dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>✦</text></svg>"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; color: #edf1fa; font-family: sans-serif">
+        This portfolio renders an interactive sky, which needs JavaScript. The featured objects and
+        project descriptions are also available as static content once scripts are enabled.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
